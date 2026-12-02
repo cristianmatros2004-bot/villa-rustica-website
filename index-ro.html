@@ -17,9 +17,9 @@
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=1" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=1" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
 
@@ -47,7 +47,7 @@
 
   <section class="hero hero-home">
     <div class="hero-inner">
-      <h1>Fructe Crescute în Familie</h1>
+      <h1>Fructe Crescute în <em>Familie</em></h1>
       <p>Din 2013, Villa Rustica cultivă prune Stanley și struguri de masă Moldova pe teren propriu în inima Republicii Moldova, o afacere de familie încă de la început.</p>
       <p class="tagline">From Roots to Fruits</p>
     </div>
@@ -75,6 +75,29 @@
       </div>
     </div>
   </section>
+
+  <div class="marquee" aria-label="Exportăm în">
+    <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-label">Exportăm în</span></span>
+        <span class="marquee-item">Germania</span>
+        <span class="marquee-item">Austria</span>
+        <span class="marquee-item">Țările de Jos</span>
+        <span class="marquee-item">Polonia</span>
+        <span class="marquee-item">România</span>
+        <span class="marquee-item">Ungaria</span>
+        <span class="marquee-item">Croația</span>
+        <span class="marquee-item">Letonia</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-label">Exportăm în</span></span>
+        <span class="marquee-item" aria-hidden="true">Germania</span>
+        <span class="marquee-item" aria-hidden="true">Austria</span>
+        <span class="marquee-item" aria-hidden="true">Țările de Jos</span>
+        <span class="marquee-item" aria-hidden="true">Polonia</span>
+        <span class="marquee-item" aria-hidden="true">România</span>
+        <span class="marquee-item" aria-hidden="true">Ungaria</span>
+        <span class="marquee-item" aria-hidden="true">Croația</span>
+        <span class="marquee-item" aria-hidden="true">Letonia</span>
+    </div>
+  </div>
 
   <!-- ============================================
        PRODUCTS
