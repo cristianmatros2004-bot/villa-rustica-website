@@ -522,7 +522,7 @@ img {
 }
 
 /* ---------- Export countries ribbon ----------
-   A slightly tilted green ribbon with a slow, endless strip of
+   A straight green ribbon with a slow, endless strip of
    the markets. The list is repeated twice in the HTML and the
    track slides left by exactly half its width, so the loop has
    no visible jump. */
@@ -533,9 +533,8 @@ img {
   background: var(--brand-green);
   color: var(--cream);
   overflow: hidden;
-  margin: 72px -3% 24px -3%;
-  width: 106%;
-  transform: rotate(-1.6deg);
+  margin: 72px 0 24px 0;
+  width: 100%;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
 }
 
@@ -547,7 +546,7 @@ img {
   align-items: center;
   position: relative;
   z-index: 2;
-  padding: 0 36px 0 calc(3% + 28px);
+  padding: 0 36px 0 max(32px, calc((100vw - var(--max-width)) / 2 + 32px));
   background: var(--bg);
   color: var(--accent);
   font-size: 0.78rem;
