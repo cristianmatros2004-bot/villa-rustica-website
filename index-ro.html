@@ -17,9 +17,9 @@
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=1" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=1" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=50" />
 </head>
 <body>
 
@@ -46,12 +46,19 @@
   </header>
 
   <section class="hero hero-home">
-    <div class="hero-inner">
-      <h1>Fructe Crescute în Familie</h1>
-      <p>Din 2013, Villa Rustica cultivă prune Stanley și struguri de masă Moldova pe teren propriu în inima Republicii Moldova, o afacere de familie încă de la început.</p>
-      <p class="tagline">From Roots to Fruits</p>
+    <div class="hero-grid">
+      <div class="hero-inner">
+        <h1>Fructe Crescute în <em>Familie</em></h1>
+        <p>Din 2013, Villa Rustica cultivă prune Stanley și struguri de masă Moldova pe teren propriu în inima Republicii Moldova, o afacere de familie încă de la început.</p>
+        <p class="tagline">From Roots to Fruits</p>
+      </div>
+      <figure class="hero-arch">
+        <div class="hero-arch-frame">
+          <img src="assets/hero.jpg" alt="Foto: livada noastră, Negrești, Strășeni" width="1800" height="1200" fetchpriority="high" />
+        </div>
+        <figcaption class="hero-caption">Foto: livada noastră, Negrești, Strășeni</figcaption>
+      </figure>
     </div>
-    <span class="hero-caption">Foto: livada noastră, Negrești, Strășeni</span>
     <a href="#stats" class="scroll-cue" aria-label="Derulează în jos">⌄</a>
   </section>
 
@@ -76,42 +83,76 @@
     </div>
   </section>
 
+  <div class="marquee">
+    <span class="marquee-fixed">Țările în care exportăm</span>
+    <div class="marquee-window">
+      <div class="marquee-track">
+        <span class="marquee-item">Germania</span>
+        <span class="marquee-item">Austria</span>
+        <span class="marquee-item">Țările de Jos</span>
+        <span class="marquee-item">Polonia</span>
+        <span class="marquee-item">România</span>
+        <span class="marquee-item">Ungaria</span>
+        <span class="marquee-item">Croația</span>
+        <span class="marquee-item">Letonia</span>
+        <span class="marquee-item" aria-hidden="true">Germania</span>
+        <span class="marquee-item" aria-hidden="true">Austria</span>
+        <span class="marquee-item" aria-hidden="true">Țările de Jos</span>
+        <span class="marquee-item" aria-hidden="true">Polonia</span>
+        <span class="marquee-item" aria-hidden="true">România</span>
+        <span class="marquee-item" aria-hidden="true">Ungaria</span>
+        <span class="marquee-item" aria-hidden="true">Croația</span>
+        <span class="marquee-item" aria-hidden="true">Letonia</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ============================================
        PRODUCTS
        ============================================ -->
-  <section class="section section-light tight" id="products">
-    <div class="container center">
-      <span class="eyebrow" style="text-align:center;">Produsele Noastre</span>
-      <h2 style="text-align:center;">2.000 de Tone pe An, Două Culturi</h2>
+  <section class="section section-light tight chapter" id="products">
+    <div class="container">
+      <span class="eyebrow">Produsele Noastre</span>
+      <h2>2.000 de Tone pe An, Două Culturi</h2>
     </div>
   </section>
 
   <section class="section section-light">
     <div class="container">
       <div class="product-grid">
-        <div class="product-card">
-          <img src="assets/plum-photo.png?v=3" alt="O prună Stanley" class="fruit-photo" />
-          <h3>Prune Stanley</h3>
-          <p>O prună violet-albăstruie intensă, cu pulpă fermă, galben-aurie și sâmbure care se separă ușor, perfectă pentru consum proaspăt, pentru copt, dar și pentru uscare.</p>
-          <dl class="spec-list">
-            <div class="row"><dt>Suprafață cultivată</dt><dd>~35 hectare</dd></div>
-            <div class="row"><dt>Volum anual</dt><dd>~1.000 t</dd></div>
-            <div class="row"><dt>Disponibil</dt><dd>August – Decembrie</dd></div>
-            <div class="row"><dt>Calibru</dt><dd>32+ mm</dd></div>
-          </dl>
-        </div>
+        <article class="product-feature">
+          <div class="product-media">
+            <img src="assets/plum-photo.webp?v=8" alt="O prună Stanley" class="fruit-photo" />
+          </div>
+          <div class="product-body">
+            <span class="product-index">01</span>
+            <h3>Prune Stanley</h3>
+            <p>O prună violet-albăstruie intensă, cu pulpă fermă, galben-aurie și sâmbure care se separă ușor, perfectă pentru consum proaspăt, pentru copt, dar și pentru uscare.</p>
+            <dl class="spec-grid">
+            <div class="spec"><dt>Suprafață cultivată</dt><dd>~35 hectare</dd></div>
+            <div class="spec"><dt>Volum anual</dt><dd>~1.000 t</dd></div>
+            <div class="spec"><dt>Disponibil</dt><dd>August – Decembrie</dd></div>
+            <div class="spec"><dt>Calibru</dt><dd>32+ mm</dd></div>
+            </dl>
+          </div>
+        </article>
 
-        <div class="product-card">
-          <img src="assets/grape-photo.png" alt="Un ciorchine de struguri de masă Moldova" class="fruit-photo" />
-          <h3>Struguri de masă Moldova</h3>
-          <p>Ciorchini mari și alungiți, cu coajă albastru-violet intens, dulci și fermi. Un soi rezistent, care se transportă și se depozitează bine, unul dintre motivele pentru care este căutat pe piețele noastre de export.</p>
-          <dl class="spec-list">
-            <div class="row"><dt>Suprafață cultivată</dt><dd>~35 hectare</dd></div>
-            <div class="row"><dt>Volum anual</dt><dd>~1.000 t</dd></div>
-            <div class="row"><dt>Disponibil</dt><dd>Septembrie – Februarie</dd></div>
-            <div class="row"><dt>Calibru</dt><dd>18+ mm</dd></div>
-          </dl>
-        </div>
+        <article class="product-feature">
+          <div class="product-media">
+            <img src="assets/grape-photo.webp?v=5" alt="Un ciorchine de struguri de masă Moldova" class="fruit-photo" />
+          </div>
+          <div class="product-body">
+            <span class="product-index">02</span>
+            <h3>Struguri de masă Moldova</h3>
+            <p>Ciorchini mari și alungiți, cu coajă albastru-violet intens, dulci și fermi. Un soi rezistent, care se transportă și se depozitează bine, unul dintre motivele pentru care este căutat pe piețele noastre de export.</p>
+            <dl class="spec-grid">
+            <div class="spec"><dt>Suprafață cultivată</dt><dd>~35 hectare</dd></div>
+            <div class="spec"><dt>Volum anual</dt><dd>~1.000 t</dd></div>
+            <div class="spec"><dt>Disponibil</dt><dd>Septembrie – Februarie</dd></div>
+            <div class="spec"><dt>Calibru</dt><dd>18+ mm</dd></div>
+            </dl>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -123,10 +164,10 @@
        line and fade-in effect come from
        script.js, keyed off the #timeline id.
        ============================================ -->
-  <section class="section section-dark">
+  <section class="section section-dark chapter">
     <div class="container">
-      <span class="eyebrow center" style="text-align:center;">Repere</span>
-      <h2 class="center" style="text-align:center;">Din Câmp la Piețele Europene</h2>
+      <span class="eyebrow">Repere</span>
+      <h2>Din Câmp la Piețele Europene</h2>
 
       <div class="timeline" id="timeline" style="margin-top:56px;">
         <div class="timeline-progress" id="timeline-progress"></div>
@@ -217,23 +258,17 @@
     </div>
   </section>
 
-  <section class="section section-alt center">
-    <div class="container" style="max-width:700px;">
-      <span class="eyebrow" style="text-align:center;">Numele</span>
-      <h2 class="name-heading">Ce înseamnă <strong>Villa Rustica</strong>?</h2>
-      <p>Villa rustica era termenul latin pentru centrul de lucru al unei mari proprietăți rurale, casă atât pentru familia proprietarului, cât și pentru angajați, și centrul operațional pentru tot ce era cultivat și crescut pe teren.</p>
-      <p>De obicei reunea în același loc o reședință principală, un centru agricol activ și clădirile fermei (rusticana), o organizare asemănătoare cu cea a fermei noastre de astăzi.</p>
-    </div>
-  </section>
-
   <!-- ============================================
        MARKETS
        ============================================ -->
-  <section class="section section-light tight" id="markets">
-    <div class="container center">
-      <span class="eyebrow" style="text-align:center;">Piețe Actuale</span>
-      <h2 style="text-align:center;">Unde Ajung Fructele Noastre</h2>
-      <p class="section-intro" style="margin-bottom:32px;">Din livezile noastre din Moldova, pe rafturile din toată Europa.</p>
+  <section class="section section-light tight chapter" id="markets">
+    <div class="container">
+      <div class="markets-layout">
+      <div class="markets-copy">
+        <span class="eyebrow">Piețe Actuale</span>
+        <h2>Unde Ajung Fructele Noastre</h2>
+        <p class="section-intro">Din livezile noastre din Moldova, pe rafturile din toată Europa.</p>
+      </div>
 
       <!-- ============================================
            The map: one ".map-route" group per market
@@ -365,32 +400,46 @@
            shown on the page since that was asked for specifically. -->
       <p class="market-caption"><strong>Urmează și alte țări.</strong></p>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt chapter">
+    <div class="container">
+      <div class="name-split">
+        <div class="name-copy">
+          <span class="eyebrow">Numele</span>
+          <h2 class="name-heading">Ce înseamnă <strong>Villa Rustica</strong>?</h2>
+        </div>
+        <div class="name-text">
+          <p>Villa rustica era termenul latin pentru centrul de lucru al unei mari proprietăți rurale, casă atât pentru familia proprietarului, cât și pentru angajați, și centrul operațional pentru tot ce era cultivat și crescut pe teren.</p>
+          <p>De obicei reunea în același loc o reședință principală, un centru agricol activ și clădirile fermei (rusticana), o organizare asemănătoare cu cea a fermei noastre de astăzi.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ============================================
        CONTACT
        ============================================ -->
-  <section class="section section-light center" id="contact">
-    <span class="eyebrow" style="text-align:center;">Contactează-ne</span>
-    <h2 style="text-align:center;">Informații despre Produse și Prețuri</h2>
-    <a href="mailto:villarusticamd@gmail.com" class="contact-email">villarusticamd@gmail.com</a>
-
-    <div class="pill-row">
+  <section class="section section-dark chapter" id="contact">
+    <div class="container">
+      <div class="contact-split">
+        <div class="contact-main">
+          <span class="eyebrow">Contactează-ne</span>
+          <h2>Informații despre Produse și Prețuri</h2>
+          <a href="mailto:villarusticamd@gmail.com" class="contact-email">villarusticamd@gmail.com</a>
+          <div class="pill-row">
       <a href="https://www.google.com/maps/search/?api=1&query=Villa+Rustica+SRL%2C+Satul+Negre%C8%99ti%2C+Raionul+Str%C4%83%C8%99eni%2C+MD-3723%2C+Moldova" target="_blank" rel="noopener" class="button">Vezi pe Hartă</a>
       <a href="https://www.facebook.com/villarustica.md" target="_blank" rel="noopener" class="button">Facebook</a>
       <a href="https://www.linkedin.com/company/villa-rustica-ltd/" target="_blank" rel="noopener" class="button">LinkedIn</a>
     </div>
-
-    <p class="contact-address">Villa Rustica SRL · Satul Negrești, Raionul Strășeni, MD-3723, Republica Moldova</p>
-  </section>
-
-  <section class="section section-alt">
-    <div class="container">
-      <span class="eyebrow" style="text-align:center;">Contact Direct</span>
-      <h3 style="text-align:center; margin-bottom:36px;">Vorbește cu Managerul Nostru de Export</h3>
-
-      <div class="person-card" style="max-width:340px; margin:0 auto; text-align:left;">
+          <p class="contact-address">Villa Rustica SRL · Satul Negrești, Raionul Strășeni, MD-3723, Republica Moldova</p>
+        </div>
+        <aside class="contact-side">
+          <p class="contact-side-label">Contact Direct</p>
+          <h3>Vorbește cu Managerul Nostru de Export</h3>
+          <div class="person-card">
         <span class="eyebrow">Manager de Export</span>
         <h3>Cristian Matros</h3>
         <div class="person-links">
@@ -398,15 +447,20 @@
           <a href="https://linkedin.com/in/cristianmatros/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
+        </aside>
+      </div>
     </div>
   </section>
 
   <footer class="site-footer">
-    <p>Villa Rustica SRL, o afacere de familie din Negrești, Strășeni, Moldova.</p>
-    <p>
-      <a href="mailto:villarusticamd@gmail.com">Email</a> ·
-      <a href="#contact">Contact</a>
-    </p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-white.png?v=3" alt="Villa Rustica" />
+        <p>Villa Rustica SRL, o afacere de familie din Negrești, Strășeni, Moldova.</p>
+      </div>
+      <p class="footer-links"><a href="mailto:villarusticamd@gmail.com">Email</a> ·
+      <a href="#contact">Contact</a></p>
+    </div>
   </footer>
 
   <script src="script.js?v=6"></script>

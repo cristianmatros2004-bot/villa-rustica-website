@@ -1,60 +1,101 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/dm-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("assets/fonts/fraunces-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("assets/fonts/fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ============================================
    Villa Rustica — shared stylesheet
    Every page links to this one file, so a
    change here updates the whole site at once.
 
-   Design idea: alternating dark/light full-width
-   sections, big editorial serif headlines, no
-   icons or shadowed cards. Quiet and personal,
-   not "corporate brochure".
+   Design idea ("the arch"): the logo's arch becomes the
+   site's visual signature — the hero photo and the product
+   frames are arch-shaped. Numbered chapters, a green ribbon
+   of export countries, a zig-zag timeline, big editorial type.
+   Colors are the original brand: dark olive, cream, brand
+   green. Fonts (Fraunces, DM Sans) are hosted on this site.
    ============================================ */
 
 :root {
-  /* Brand green sampled directly from the real Villa Rustica logo file. */
-  --brand-green: #59853f;
-  --ink: #212818;          /* dark olive, used for nav/footer/dark sections */
-  --ink-soft: #2a3323;
-  --paper: #f7f3ea;        /* warm off-white, used for light sections */
-  --paper-alt: #eceae6;   /* neutral warm gray — no yellow or green cast */
-  --text: #201b12;         /* body text on paper */
-  --text-invert: #f3efe4;  /* body text on ink */
-  --muted: #837a5f;        /* eyebrow labels, secondary text on paper */
-  --muted-invert: #a6ac93; /* secondary text on ink */
-  --accent: var(--brand-green);   /* accent on light backgrounds */
-  --accent-invert: #8fc46a;       /* lighter green, readable on dark backgrounds */
-  --line-light: rgba(0, 0, 0, 0.14);
-  --line-dark: rgba(255, 255, 255, 0.18);
+  --bg: #212818;            /* the brand's dark olive */
+  --bg-2: #2a3323;          /* slightly lighter olive */
+  --moss: #34482a;          /* a deeper shade of the brand green */
+  --cream: #f3efe4;         /* text on dark */
+  --paper: #f7f3ea;         /* arch frames; the plum photo's own backdrop matches this */
+  --ink: #212818;
+  --accent: #8fc46a;        /* light green accent on dark */
+  --brand-green: #59853f;   /* sampled from the real logo */
+  --muted: rgba(243, 239, 228, 0.7);
+  --line: rgba(243, 239, 228, 0.15);
   --max-width: 1120px;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* No "scroll-behavior: smooth" here — the browser's version
-   is too fast over a page this long. script.js drives anchor
-   scrolling instead, with a pace it controls. */
+/* No "scroll-behavior: smooth" — the browser's version is too
+   fast over a page this long. script.js drives anchor scrolling. */
+
+html {
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
-  font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--text);
+  font-family: var(--font-body);
+  color: var(--cream);
   line-height: 1.65;
-  background: var(--paper);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  counter-reset: chapter;
 }
 
 h1, h2, h3 {
-  font-family: "Playfair Display", Georgia, serif;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  line-height: 1.05;
   font-weight: 600;
+  letter-spacing: -0.025em;
   margin: 0 0 0.4em 0;
 }
 
-/* Playfair Display's "&" is a fancy script swash — plain and
-   more legible in the body's sans-serif instead, for the couple
-   of headings that use one. */
 .plain-amp {
-  font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body);
+  font-weight: 600;
 }
 
 p {
@@ -76,141 +117,174 @@ img {
   padding: 0 32px;
 }
 
-.eyebrow {
-  display: block;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 1em;
+/* ---------- Chapter labels ----------
+   Each major section gets a number (01, 02, ...) that
+   the browser counts for us. */
+
+.chapter {
+  counter-increment: chapter;
 }
 
-.section-dark .eyebrow {
-  color: var(--muted-invert);
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1.4em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+
+.chapter .eyebrow::before {
+  content: counter(chapter, decimal-leading-zero);
+  width: auto;
+  height: auto;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  font-weight: 600;
+  padding-right: 14px;
+  border-right: 2px solid currentColor;
 }
 
 /* ---------- Header / Nav ---------- */
 
 .site-header {
-  background: var(--ink);
+  background: rgba(33, 40, 24, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   z-index: 20;
   transition: box-shadow 0.3s ease;
 }
 
-/* script.js adds this once you've scrolled past the hero,
-   so the bar reads as "floating" above the content below it */
+/* script.js adds this once you've scrolled past the hero */
 .site-header.scrolled {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .nav {
-  max-width: var(--max-width);
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 22px 32px;
-  display: grid;
-  /* logo | centered links | empty column the same width as
-     the logo's column, so the links land on the true center
-     of the bar instead of hugging the right edge */
-  grid-template-columns: 1fr auto 1fr;
+  padding: 14px 32px;
+  display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .logo {
   display: flex;
   align-items: center;
   text-decoration: none;
-  justify-self: start;
 }
 
 .logo img {
-  height: 58px;
+  height: 76px;
   width: auto;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 30px;
+  align-items: center;
+  gap: 4px;
   margin: 0;
   padding: 0;
-  flex-wrap: wrap;
-  justify-self: center;
-  /* On a narrow screen these wrap onto more than one line —
-     without this, a wrapped line sits flush left instead of
-     lining up with the centered line(s) above it. */
-  justify-content: center;
+  counter-reset: navitem;
+}
+
+.nav-links li {
+  counter-increment: navitem;
 }
 
 .nav-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   text-decoration: none;
-  color: var(--muted-invert);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 0.92rem;
   font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.nav-links a:hover,
+.nav-links li:not(:last-child) a::before {
+  content: counter(navitem, decimal-leading-zero);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.nav-links a:hover {
+  color: var(--cream);
+  background: rgba(243, 239, 228, 0.08);
+}
+
 .nav-links a.active {
-  color: var(--text-invert);
+  color: var(--cream);
+  background: rgba(143, 196, 106, 0.16);
 }
 
-/* ---------- Hero (full-bleed, dark overlay) ---------- */
+/* the language link (last in the list) is a small chip */
+.nav-links li:last-child {
+  margin-left: 10px;
+}
+
+.nav-links li:last-child a {
+  border: 1px solid var(--line);
+  padding: 7px 15px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nav-links li:last-child a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Hero: headline beside an arch-shaped photo ---------- */
 
 .hero {
   position: relative;
-  /* The first thing visitors see — fills the rest of the screen
-     under the sticky header, photo first, details (stats,
-     products...) only once they scroll. --header-height is
-     measured live by script.js (updateHeaderHeightVar) instead
-     of a hardcoded guess, since the header's real height shifts
-     whenever its own content/sizing changes. */
-  min-height: calc(100vh - var(--header-height, 102px));
+  /* fills the rest of the screen under the sticky header.
+     --header-height is measured live by script.js */
+  min-height: calc(100vh - var(--header-height, 86px));
   display: flex;
-  align-items: flex-end;
-  overflow: hidden; /* keeps the zoomed photo below from spilling out */
-  color: var(--text-invert);
-  padding: 48px 32px 56px 32px;
+  align-items: center;
+  padding: 56px 32px 88px 32px;
+  overflow: hidden;
 }
 
-/* The photo lives on this pseudo-element (not ".hero" itself)
-   so it can be scaled up slowly without also scaling the
-   text sitting on top of it. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -20px;
-  background-image: linear-gradient(180deg, rgba(20, 23, 15, 0.35) 0%, rgba(20, 23, 15, 0.85) 100%),
-              repeating-linear-gradient(120deg, #3b4530, #3b4530 22px, #333c29 22px, #333c29 44px);
-  background-size: cover;
-  background-position: center;
-  animation: hero-zoom 22s ease-in-out infinite alternate;
-  z-index: 0;
-}
-
-/* Home page only — the other pages still use the
-   placeholder pattern above until they get their own photo. */
-.hero-home::before {
-  background-image: linear-gradient(180deg, rgba(20, 23, 15, 0.35) 0%, rgba(20, 23, 15, 0.85) 100%),
-              url("assets/hero.jpg");
-}
-
-@keyframes hero-zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.09); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 72px;
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
 }
 
 .hero-inner {
   position: relative;
-  z-index: 1;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  width: 100%;
-  /* fades/slides up once, the moment the page loads */
+  z-index: 2;
   animation: hero-in 0.9s ease both;
 }
 
@@ -219,17 +293,112 @@ img {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.hero h1 {
+  font-size: clamp(2.9rem, 6.4vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.32em;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  max-width: 500px;
+  color: var(--muted);
+}
+
+.tagline {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 999px;
+  margin-top: 12px;
+}
+
+.hero .tagline {
+  color: var(--ink);
+}
+
+.hero-arch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  margin: 0;
+}
+
+/* no frame, no box: the photo simply fades into the page on its
+   left and bottom edges (a gradient laid over it, in the page color) */
+.hero-arch-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* the overlay belongs to the figure (not the clipped frame) and
+   reaches a few pixels past the photo's edge, so the photo's own
+   edge never shows as a hairline */
+.hero-arch::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: -4px;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 6%, rgba(33, 40, 24, 0) 56%),
+    linear-gradient(180deg, rgba(33, 40, 24, 0) 62%, var(--bg) 100%);
+}
+
+.hero-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  animation: hero-zoom 22s ease-in-out infinite alternate;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.hero-caption {
+  position: absolute;
+  right: 32px;
+  bottom: 22px;
+  z-index: 2;
+  margin: 0;
+  text-align: right;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 228, 0.6);
+}
+
 .scroll-cue {
   position: absolute;
   left: 50%;
-  bottom: 28px;
-  z-index: 1;
+  bottom: 24px;
   transform: translateX(-50%);
-  color: var(--text-invert);
+  color: var(--accent);
   text-decoration: none;
   font-size: 1.6rem;
   line-height: 1;
-  opacity: 0.8;
+  opacity: 0.9;
   animation: scroll-cue-bounce 2s ease-in-out infinite;
 }
 
@@ -242,409 +411,305 @@ img {
   50% { transform: translateX(-50%) translateY(8px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero::before {
-    animation: none;
-  }
-
-  .scroll-cue {
-    animation: none;
-  }
-}
-
-.hero h1 {
-  font-size: 3.2rem;
-  color: #fff;
-  max-width: 780px;
-}
-
-.hero p {
-  font-size: 1.15rem;
-  max-width: 560px;
-  color: var(--text-invert);
-}
-
-.hero-caption {
-  position: absolute;
-  z-index: 1;
-  bottom: 18px;
-  left: 32px;
-  right: 32px;
-  text-align: right;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-}
-
 /* ---------- Sections ---------- */
 
 .section {
-  padding: 56px 32px;
+  padding: 112px 32px;
 }
 
-/* A soft ambient glow in the accent green, so the dark
-   stretch at the top of the page has some depth to it
-   instead of reading as one flat block of near-black. */
-.glow-section {
-  position: relative;
-  overflow: hidden;
-}
-
-.glow-section::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: -25%;
-  right: -10%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(143, 196, 106, 0.16), transparent 70%);
-  pointer-events: none;
-}
-
-.glow-section::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  bottom: -30%;
-  left: -10%;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(143, 196, 106, 0.1), transparent 70%);
-  pointer-events: none;
-}
-
-.glow-section > * {
-  position: relative;
-  z-index: 1;
+/* #products, #markets and #contact all use the same top padding
+   so the nav links land the same distance from the header. */
+.section.tight,
+#contact {
+  padding-top: 56px;
 }
 
 .section.tight {
-  padding: 36px 32px;
+  padding-bottom: 0;
 }
 
-/* Products and Markets use ".tight" (36px top padding), but
-   Contact doesn't — so jumping to it from the nav landed its
-   heading noticeably farther from the header than the other
-   two. Matching just the top here (not the bottom, which still
-   wants its own spacing under the contact card) keeps the
-   nav-jump distance consistent across all three targets. */
-#contact {
-  padding-top: 36px;
+#products + .section {
+  padding-top: 48px;
+}
+
+#markets {
+  padding-bottom: 112px;
 }
 
 .section-light {
-  background: var(--paper);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--cream);
 }
 
 .section-alt {
-  background: var(--paper-alt);
-  color: var(--text);
+  background: var(--moss);
+  color: var(--cream);
 }
 
 .section-dark {
-  background: var(--ink);
-  color: var(--text-invert);
+  background: var(--bg-2);
+  color: var(--cream);
 }
 
 .section h2 {
-  font-size: 2.3rem;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
 }
 
-/* sub-headings within a section (product names, "Speak With
-   Our Export Manager") — smaller than a section's own h2 */
 .section h3 {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
 }
 
-.section-dark h2,
-.section-dark h3 {
-  color: #fff;
+.section-intro {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 1.08rem;
 }
 
-.center {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
+/* ---------- Facts strip ---------- */
+
+#stats {
+  background: var(--bg);
+  padding: 24px 32px 0 32px;
 }
 
-/* ---------- Split layout (photo + text) ---------- */
-
-.split {
+.stat-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
   max-width: var(--max-width);
   margin: 0 auto;
 }
 
-.split.reverse .split-photo {
-  order: 2;
+.stat {
+  position: relative;
+  padding: 24px 0 0 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
 }
 
-/* A centered, muted intro line under a section heading —
-   reused by Products, Markets, and anywhere else that
-   needs one. */
-.section-intro {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto;
+.stat::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--accent);
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--cream);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   color: var(--muted);
 }
 
-/* ---------- Product comparison grid ---------- */
+/* ---------- Export countries ribbon ----------
+   A slightly tilted green ribbon with a slow, endless strip of
+   the markets. The list is repeated twice in the HTML and the
+   track slides left by exactly half its width, so the loop has
+   no visible jump. */
+
+.marquee {
+  display: flex;
+  align-items: stretch;
+  background: var(--brand-green);
+  color: var(--cream);
+  overflow: hidden;
+  margin: 72px -3% 24px -3%;
+  width: 106%;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* this part never scrolls, so "countries we export to" is
+   always readable */
+.marquee-fixed {
+  flex: none;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  padding: 0 36px 0 calc(3% + 28px);
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  box-shadow: 14px 0 22px -8px rgba(0, 0, 0, 0.45);
+}
+
+.marquee-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 38s linear infinite;
+}
+
+.marquee-item {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+.marquee-item::after {
+  content: "\2726";
+  font-size: 0.8rem;
+  color: var(--bg);
+}
+
+@keyframes marquee-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Products: alternating rows with arch frames ---------- */
 
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  gap: 104px;
   max-width: var(--max-width);
   margin: 0 auto;
 }
 
-.product-card {
-  background: var(--paper);
-  border: 1px solid var(--line-light);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 10px 28px rgba(32, 27, 18, 0.09);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+/* both rows share the same two columns (picture | text), so the
+   product names line up exactly one above the other */
+.product-feature {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 72px;
+  align-items: center;
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(32, 27, 18, 0.1);
-}
-
-.product-card h3 {
-  margin-top: 20px;
-}
-
-/* The plum/grape photos have their background removed
-   (transparent PNG), so they just sit on the page directly —
-   no cropping box like ".photo" uses for regular photography. */
-.fruit-photo {
-  width: 100%;
-  max-width: 220px;
-  height: 220px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-  transition: transform 0.4s ease;
-}
-
-.product-card:hover .fruit-photo {
-  transform: scale(1.05);
-}
-
-/* Text on the left, photo (or logo) on the right — the
-   image is shown at its natural aspect ratio, just scaled
-   down, so nothing gets cropped. Stacks on narrow screens. */
-.timeline-card--photo {
+.product-media {
   display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: center;
 }
 
-.timeline-card-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.timeline-photo {
-  width: 200px;
+/* transparent cutouts sitting straight on the page */
+.fruit-photo {
+  width: min(100%, 300px);
   height: auto;
-  flex-shrink: 0;
-  border-radius: 10px;
+  transition: transform 0.5s ease;
+}
+
+.product-feature:hover .fruit-photo {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.product-index {
   display: block;
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  line-height: 0.9;
+  font-weight: 600;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  margin-bottom: 0.1em;
 }
 
-/* ---------- Plain definition list (no icons, no boxes) ---------- */
-
-.spec-list {
-  margin: 1.5em 0;
-  padding-top: 1.2em;
-  border-top: 1px solid var(--line-light);
+.product-body h3 {
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.section-dark .spec-list {
-  border-top-color: var(--line-dark);
-}
-
-.spec-list .row {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line-light);
-}
-
-.section-dark .spec-list .row {
-  border-bottom-color: var(--line-dark);
-}
-
-.spec-list dt {
+.product-body p {
   color: var(--muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 1.08rem;
+  max-width: 520px;
 }
 
-.spec-list dd {
-  margin: 0;
-  text-align: right;
-  font-weight: 500;
-}
-
-/* ---------- Link row (Products/Markets) ---------- */
-
-.link-row {
+.spec-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 40px;
-  max-width: var(--max-width);
-  margin: 0 auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  margin: 2em 0 0 0;
 }
 
-.link-row-item {
-  border-top: 1px solid var(--line-light);
-  padding-top: 20px;
+.spec {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 20px 0;
 }
 
-.section-dark .link-row-item {
-  border-top-color: var(--line-dark);
-}
-
-.link-row-item h3 {
-  font-size: 1.35rem;
-  margin-bottom: 10px;
-}
-
-.link-row-item a {
-  text-decoration: none;
-  font-size: 0.85rem;
+.spec dt {
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
   color: var(--accent);
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 2px;
+  margin-bottom: 4px;
 }
 
-.section-dark .link-row-item a {
-  color: var(--accent-invert);
-  border-bottom-color: var(--accent-invert);
+.spec dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 /* ---------- Buttons ---------- */
 
 .button {
   display: inline-block;
-  border: 1px solid currentColor;
+  border: 1.5px solid currentColor;
   color: inherit;
   text-decoration: none;
-  padding: 14px 34px;
+  padding: 14px 30px;
   border-radius: 999px;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-weight: 600;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .button:hover {
   transform: translateY(-2px);
-}
-
-.section-dark .button:hover {
-  background: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--ink);
 }
 
-.section-light .button:hover,
-.section-alt .button:hover {
-  background: var(--ink);
-  color: var(--text-invert);
-}
-
-.link-row-item a {
-  display: inline-block;
-  transition: transform 0.15s ease;
-}
-
-.link-row-item a:hover {
-  transform: translateX(4px);
-}
-
-/* ---------- Contact ---------- */
-
-.contact-email {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.8rem;
-  text-decoration: none;
-  border-bottom: 1px solid var(--line-light);
-  /* An email address has no spaces to wrap on, so on a
-     narrow screen it can end up wider than the container
-     and overflow to one side instead of staying centered —
-     let it break mid-word as a last resort. */
-  overflow-wrap: anywhere;
-}
-
-.pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.contact-address {
-  margin-top: 36px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.person-card {
-  background: var(--paper);
-  border: 1px solid var(--line-light);
-  border-radius: 12px;
-  padding: 28px;
-  box-shadow: 0 10px 28px rgba(32, 27, 18, 0.09);
-}
-
-.person-card h3 {
-  font-size: 1.4rem;
-  margin: 6px 0 18px 0;
-}
-
-.person-links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line-light);
-}
-
-.person-links a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--line-light);
-  width: fit-content;
-}
-
-.person-note {
-  color: var(--muted);
-  font-size: 0.8rem;
-  margin-left: 4px;
-}
-
-/* ---------- Timeline ---------- */
+/* ---------- Timeline: zig-zag around a center line ---------- */
 
 .timeline {
   position: relative;
-  max-width: 760px;
-  margin: 0 auto;
+  max-width: 1000px;
+  margin: 72px auto 0 auto;
   padding: 10px 0;
 }
 
@@ -654,26 +719,24 @@ img {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 1px;
-  background: var(--line-dark);
+  width: 2px;
+  background: var(--line);
 }
 
 .timeline-progress {
   position: absolute;
   top: 0;
   left: 0;
-  width: 1px;
+  width: 2px;
   height: 0%;
-  background: var(--text-invert);
-  /* no transition here on purpose — it's updated on every
-     scroll event already, so animating on top of that just
-     makes it lag behind the real scroll position */
+  background: var(--accent);
+  /* no transition on purpose — it's updated on every scroll
+     event already, so animating on top just makes it lag */
 }
 
 .timeline-item {
   position: relative;
-  padding-left: 48px;
-  padding-bottom: 56px;
+  padding: 0 0 48px 60px;
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -690,136 +753,138 @@ img {
 
 .timeline-dot {
   position: absolute;
-  left: -5px;
-  top: 6px;
-  width: 11px;
-  height: 11px;
+  left: -8px;
+  top: 12px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: var(--ink);
-  border: 1px solid var(--text-invert);
+  background: var(--accent);
+  border: 4px solid var(--bg-2);
+  box-shadow: 0 0 0 1.5px var(--accent);
 }
 
 .timeline-year {
   display: block;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.6rem;
-  color: #fff;
-  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--accent);
+  margin-bottom: 10px;
 }
 
 .timeline-card {
-  background: var(--ink-soft);
-  border: 1px solid var(--line-dark);
-  border-radius: 14px;
-  padding: 20px 24px;
+  background: rgba(243, 239, 228, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 28px 32px;
 }
 
 .timeline-card h3 {
-  font-size: 1.1rem;
-  color: var(--text-invert);
+  font-size: 1.45rem;
   margin-bottom: 6px;
 }
 
 .timeline-card p {
-  color: var(--muted-invert);
+  color: var(--muted);
   margin: 0;
-  max-width: 480px;
+  max-width: 560px;
 }
 
-/* ---------- Stat row (35 ha, 2,000 t, etc.) ---------- */
-
-.stat-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+/* cards with a photo: text on the left, picture on the right,
+   so the card uses the full width */
+.timeline-card--photo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   gap: 32px;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  text-align: center;
+  padding: 16px 16px 16px 36px;
 }
 
-.stat-number {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.6rem;
-  color: #fff;
+.timeline-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-photo {
+  flex: none;
+  width: 270px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 20px;
   display: block;
 }
 
-.stat-label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted-invert);
-  margin-top: 6px;
+/* the logo/badge image (GLOBALG.A.P.) shouldn't be cropped */
+.timeline-photo[src$=".svg"] {
+  object-fit: contain;
+  padding: 24px;
+  background: rgba(243, 239, 228, 0.04);
 }
 
-/* ---------- Name section ---------- */
+.timeline-map-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--accent);
+}
+
+/* ---------- The name ---------- */
+
+.name-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+}
 
 .name-heading {
-  font-size: 2.4rem;
-  color: var(--ink);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1;
+  max-width: none;
 }
 
-@media (max-width: 800px) {
-  .name-heading {
-    font-size: 2rem;
-  }
+.name-heading strong {
+  color: var(--accent);
+  font-weight: 600;
 }
 
-/* ---------- Tagline under hero ---------- */
-
-.tagline {
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 0.8rem;
-  color: var(--accent-invert);
-  margin-top: 18px;
+.name-text {
+  border-left: 2px solid var(--accent);
+  padding-left: 40px;
 }
 
-/* ---------- Reveal-on-scroll ----------
-   script.js adds ".reveal" to headings, quotes,
-   spec lists and card/list groups, then adds
-   ".visible" once each one scrolls into view. */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+.name-text p {
+  font-size: 1.12rem;
+  color: rgba(243, 239, 228, 0.86);
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.name-text p:last-child {
+  margin-bottom: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .hero-inner {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+/* ---------- Markets: copy beside the map ---------- */
+
+.markets-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 72px;
+  align-items: center;
 }
 
-/* ---------- Europe export map ----------
-   A real, cropped map of Europe (assets/europe-map.svg,
-   fetched and injected by script.js). Every country in
-   that file has an id like "de", "at" — our 8 markets
-   get class="market" and Moldova gets class="origin",
-   both added by the same one-time processing that
-   cropped the file (see assets/originals/ for the source).
-   script.js then draws the animated routes on top. */
+/* a real, cropped map of Europe (assets/europe-map.svg). Every
+   country has an id like "de", "at"; our markets get
+   class="market" and Moldova gets class="origin". script.js
+   draws the animated routes on top. */
 
-/* The card the map itself sits inside — without this it
-   just reads as a flat picture dropped into the page. */
 .map-panel {
-  background: var(--paper);
-  border: 1px solid var(--line-light);
-  border-radius: 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 36px;
   padding: 32px;
-  max-width: 660px;
-  margin: 0 auto;
-  box-shadow: 0 10px 28px rgba(32, 27, 18, 0.09);
 }
 
 .europe-map {
@@ -831,19 +896,14 @@ img {
   width: 100%;
   height: auto;
   display: block;
-  /* clips to the cropped viewBox — without this, the whole
-     uncropped map (all of Europe/Asia/Africa) renders and
-     spills out over the page content around it */
+  /* clips to the cropped viewBox */
   overflow: hidden;
 }
 
-/* Higher specificity than the map file's own embedded
-   ".c { fill: #c0c0c0 }" rule, so ours wins with no
-   !important needed. ".market"/".origin" are added after
-   this in the file, so they win over plain ".c" too. */
+/* higher specificity than the map file's own ".c" rule */
 .europe-map path.c {
-  fill: #e7e0cd;
-  stroke: var(--paper);
+  fill: #3b4a31;
+  stroke: var(--bg-2);
   stroke-width: 0.6;
 }
 
@@ -858,27 +918,23 @@ img {
 }
 
 .europe-map path.origin {
-  fill: var(--ink);
+  fill: var(--cream);
 }
 
 .europe-map path.market:hover,
 .europe-map path.origin:hover {
-  filter: brightness(1.3);
+  filter: brightness(1.15);
 }
 
-/* The line + travelling arrow script.js draws from
-   Moldova to each market, on top of the map. */
 .route-line {
   fill: none;
-  stroke: rgba(32, 27, 18, 0.35);
+  stroke: rgba(243, 239, 228, 0.6);
   stroke-width: 1;
-  stroke-linecap: round; /* smooth tip while the line is drawing in/out */
+  stroke-linecap: round;
 }
 
 .route-arrow {
-  /* deliberately not the brand green — it'd disappear
-     against the highlighted (also green) countries */
-  fill: var(--ink);
+  fill: var(--cream);
 }
 
 .market-caption {
@@ -889,157 +945,410 @@ img {
   font-size: 0.85rem;
 }
 
-/* Link inside the "Today" timeline card pointing down to
-   the full map in the Markets section. */
-.timeline-map-link {
-  display: inline-block;
-  margin-top: 8px;
-  color: var(--text-invert);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid var(--line-dark);
+/* ---------- Contact: one split section ---------- */
+
+.contact-split {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 80px;
+  align-items: start;
 }
 
-.timeline-map-link:hover {
-  border-bottom-color: var(--text-invert);
+.contact-main h2 {
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 0.4em;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3.4vw, 2.3rem);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  /* an email address has no spaces to wrap on — let it break
+     mid-word on a narrow screen instead of overflowing */
+  overflow-wrap: anywhere;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.contact-address {
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 420px;
+}
+
+.contact-side-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  margin-bottom: 0.8em;
+}
+
+.contact-side h3 {
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+}
+
+.person-card {
+  background: var(--brand-green);
+  color: #fff;
+  border-radius: 32px 32px 32px 32px;
+  padding: 34px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.person-card .eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.6em;
+}
+
+.person-card .eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+  padding: 0;
+  border: 0;
+}
+
+.person-card h3 {
+  font-size: 2rem;
+  color: #fff;
+  margin: 4px 0 22px 0;
+}
+
+.person-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.person-links a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  width: fit-content;
+  transition: opacity 0.15s ease;
+}
+
+.person-links a:hover {
+  opacity: 0.8;
+}
+
+.person-note {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.8rem;
+  margin-left: 6px;
 }
 
 /* ---------- Footer ---------- */
 
 .site-footer {
-  background: var(--ink);
-  color: var(--muted-invert);
-  padding: 56px 32px 40px 32px;
-  text-align: center;
+  background: #181d11;
+  color: var(--muted);
+  padding: 56px 32px 48px 32px;
+  border-top: 1px solid var(--line);
 }
 
-.site-footer a {
-  color: var(--text-invert);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line-dark);
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-brand img {
+  height: 88px;
+  width: auto;
 }
 
 .site-footer p {
-  margin: 0 0 10px 0;
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Reveal-on-scroll ----------
+   script.js adds ".reveal" to headings, quotes and card/list
+   groups, then adds ".visible" once each scrolls into view. */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-arch-frame img,
+  .scroll-cue,
+  .marquee-track {
+    animation: none;
+  }
+
+  .reveal,
+  .hero-inner {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .timeline-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 800px) {
-  .nav {
+@media (max-width: 900px) {
+  .hero-grid,
+  .product-feature,
+  .name-split,
+  .markets-layout,
+  .contact-split {
     grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
+    gap: 48px;
   }
 
-  .logo {
-    justify-self: center;
+  .hero {
+    padding: 40px 24px 80px 24px;
   }
 
-  /* Less side padding on the bar itself frees up room so the
-     links can be bigger and still fit on one row. */
-  .nav {
-    padding: 22px 10px;
-  }
-
-  .nav-links {
-    gap: 8px;
-    row-gap: 8px;
-  }
-
-  .nav-links a {
-    font-size: 0.9rem;
-    letter-spacing: 0.02em;
-  }
-
-  .split,
-  .split.reverse .split-photo,
-  .product-grid {
-    grid-template-columns: 1fr;
-    order: 0;
-  }
-
-  .split {
-    display: block;
-  }
-
-  .split > * + * {
-    margin-top: 28px;
-  }
-
-  .link-row {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    font-size: 2.2rem;
-  }
-
-  .spec-list .row {
+  .hero {
     flex-direction: column;
-    gap: 4px;
+    align-items: stretch;
   }
 
-  .spec-list dd {
-    text-align: left;
+  .hero-grid {
+    gap: 0;
   }
-}
 
-/* ---------- Timeline / map, small screens ----------
-   Kept at the end of the file on purpose: these override
-   base rules (.timeline-item, .timeline-card, .map-panel)
-   declared further up, and a media query doesn't win a
-   cascade tie on its own — only appearing later in the
-   file does. */
-@media (max-width: 640px) {
+  .hero-arch {
+    position: relative;
+    width: auto;
+    margin: 36px -24px 0 -24px;
+    height: 340px;
+  }
+
+  .hero-arch::after {
+    left: -4px;
+    right: -4px;
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(33, 40, 24, 0) 30%, rgba(33, 40, 24, 0) 70%, var(--bg) 100%);
+  }
+
+  .hero-caption {
+    right: 24px;
+    bottom: 8px;
+  }
+
+  .product-media {
+    width: min(100%, 380px);
+    margin: 0 auto;
+  }
+
   .timeline-card--photo {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 18px;
+    padding: 16px 16px 26px 16px;
+  }
+
+  .timeline-card--photo .timeline-card-body {
+    padding: 0 10px;
   }
 
   .timeline-photo {
     width: 100%;
-    max-width: 280px;
+    height: 200px;
   }
 
-  /* Less indent and padding around each card, so there's
-     more room left for the text before it feels cramped. */
-  .timeline-item {
-    padding-left: 26px;
+  .section h2 {
+    max-width: none;
   }
 
-  .timeline-card {
-    padding: 16px;
+  .name-text {
+    padding-left: 24px;
   }
 
-  /* The map's own frame doesn't need as much breathing
-     room on a narrow screen — freeing that space lets the
-     map itself render bigger. */
-  .map-panel {
-    padding: 16px;
+  .stat-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 10px;
   }
 
-  /* Less side padding everywhere on a narrow screen, so
-     content (the timeline cards, the map) has more room
-     instead of being squeezed by the same margins used on
-     a much wider desktop screen. */
+  .logo img {
+    height: 70px;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-links a {
+    font-size: 0.84rem;
+    padding: 7px 10px;
+  }
+
+  .nav-links li:not(:last-child) a::before {
+    display: none;
+  }
+
+  .nav-links li:last-child {
+    margin-left: 6px;
+  }
+
+  .nav-links li:last-child a {
+    padding: 5px 12px;
+    font-size: 0.76rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Kept at the end of the file on purpose: these override base
+   rules declared further up, and a media query doesn't win a
+   cascade tie on its own — only appearing later does. */
+@media (max-width: 640px) {
   .container {
     padding: 0 20px;
   }
 
   .section {
-    padding: 56px 20px;
+    padding: 72px 20px;
   }
 
-  .contact-email {
-    font-size: 1.3rem;
+  .section.tight,
+  #contact {
+    padding-top: 48px;
   }
 
-  /* On a narrow screen the caption sits close enough to the
-     centered scroll arrow above it that they'd touch without
-     this — push the arrow up just enough to clear it. */
-  .scroll-cue {
-    bottom: 52px;
+  .section.tight {
+    padding-bottom: 0;
+  }
+
+  #markets {
+    padding-bottom: 72px;
+  }
+
+  #stats {
+    padding: 16px 20px 0 20px;
+  }
+
+  .hero {
+    padding: 32px 20px 76px 20px;
+  }
+
+  .tagline {
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+  }
+
+  .marquee {
+    margin-top: 56px;
+  }
+
+  .marquee {
+    flex-direction: column;
+  }
+
+  .marquee-fixed {
+    justify-content: center;
+    padding: 10px 20px;
+    box-shadow: none;
+    font-size: 0.7rem;
+  }
+
+  .marquee-window {
+    padding: 14px 0;
+  }
+
+  .marquee-item {
+    font-size: 1.35rem;
+    gap: 40px;
+  }
+
+  .product-grid {
+    gap: 72px;
+  }
+
+  .product-index {
+    font-size: 4rem;
+  }
+
+  .spec-grid {
+    gap: 0 20px;
+  }
+
+  .spec dd {
+    font-size: 1.2rem;
+  }
+
+  .map-panel {
+    padding: 16px;
+    border-radius: 28px;
+  }
+
+  .timeline-item {
+    padding-left: 34px;
+  }
+
+  .timeline-photo {
+    height: 160px;
+  }
+
+  .person-card {
+    padding: 28px 24px;
   }
 }
