@@ -1320,19 +1320,27 @@ img {
     margin-top: 56px;
   }
 
+  /* on phones the ribbon is straight (no tilt) and the label is part
+     of the green band, so there's no extra strip or line above it */
   .marquee {
     flex-direction: column;
+    transform: none;
+    margin: 56px 0 24px 0;
+    width: 100%;
+    box-shadow: none;
   }
 
   .marquee-fixed {
     justify-content: center;
-    padding: 10px 20px;
+    padding: 18px 20px 0 20px;
+    background: transparent;
+    color: var(--bg);
     box-shadow: none;
     font-size: 0.7rem;
   }
 
   .marquee-window {
-    padding: 14px 0;
+    padding: 10px 0 18px 0;
   }
 
   .marquee-item {
