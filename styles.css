@@ -312,21 +312,26 @@ img {
   color: var(--muted);
 }
 
-.tagline {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--ink);
+/* "From Roots to Fruits": plain spaced text with a short line before
+   it — deliberately not a filled pill, so it doesn't look like a button */
+.hero .tagline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  color: var(--accent);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.74rem;
+  letter-spacing: 0.26em;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 9px 18px;
-  border-radius: 999px;
-  margin-top: 12px;
 }
 
-.hero .tagline {
-  color: var(--ink);
+.hero .tagline::before {
+  content: "";
+  width: 40px;
+  height: 2px;
+  background: currentColor;
+  flex: none;
 }
 
 .hero-arch {
@@ -1310,9 +1315,14 @@ img {
     padding: 32px 20px 76px 20px;
   }
 
-  .tagline {
-    letter-spacing: 0.12em;
-    font-size: 0.7rem;
+  .hero .tagline {
+    letter-spacing: 0.2em;
+    font-size: 0.74rem;
+    gap: 12px;
+  }
+
+  .hero .tagline::before {
+    width: 28px;
   }
 
   .marquee {
