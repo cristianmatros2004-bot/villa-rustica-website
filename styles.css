@@ -206,11 +206,11 @@ img {
   counter-reset: navitem;
 }
 
-.nav-links li {
+.nav-links > li {
   counter-increment: navitem;
 }
 
-.nav-links a {
+.nav-links > li > a {
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -223,7 +223,7 @@ img {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.nav-links li:not(:last-child) a::before {
+.nav-links > li:not(:last-child) > a::before {
   content: counter(navitem, decimal-leading-zero);
   font-size: 0.62rem;
   font-weight: 700;
@@ -231,32 +231,98 @@ img {
   color: var(--accent);
 }
 
-.nav-links a:hover {
+.nav-links > li > a:hover {
   color: var(--cream);
   background: rgba(243, 239, 228, 0.08);
 }
 
-.nav-links a.active {
+.nav-links > li > a.active {
   color: var(--cream);
   background: rgba(143, 196, 106, 0.16);
 }
 
-/* the language link (last in the list) is a small chip */
-.nav-links li:last-child {
+/* ---------- Language menu (last item in the nav) ----------
+   A native <details> element: click the chip to open the list,
+   pick EN / RO / DE. script.js closes it on an outside click. */
+
+.lang {
+  position: relative;
   margin-left: 10px;
 }
 
-.nav-links li:last-child a {
+.lang-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  list-style: none;
+  cursor: pointer;
   border: 1px solid var(--line);
-  padding: 7px 15px;
+  border-radius: 999px;
+  padding: 7px 14px 7px 16px;
+  color: var(--muted);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.nav-links li:last-child a:hover {
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-menu summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.lang-menu summary:hover,
+.lang-menu[open] summary {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.lang-menu[open] summary::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+
+.lang-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 30;
+  min-width: 160px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+
+.lang-list a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: var(--cream);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.lang-list a:hover {
+  background: rgba(243, 239, 228, 0.08);
+}
+
+.lang-list a[aria-current="true"] {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 /* ---------- Hero: headline beside an arch-shaped photo ---------- */
@@ -519,6 +585,7 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Export countries ribbon ----------
@@ -865,6 +932,107 @@ img {
   margin-bottom: 0;
 }
 
+/* ---------- Sustainability ---------- */
+
+.sustain-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.sustain-copy p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 560px;
+}
+
+.sustain-cards {
+  display: grid;
+  gap: 20px;
+}
+
+.sustain-card {
+  background: rgba(243, 239, 228, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 28px 32px;
+}
+
+.sustain-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.sustain-flow {
+  list-style: none;
+  margin: 18px 0 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.sustain-flow li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: baseline;
+}
+
+/* the fruit we start from: a small label above its result */
+.sustain-flow li > span:first-child {
+  grid-column: 1 / -1;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.sustain-flow li > span:last-child {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.sustain-arrow {
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+}
+
+.sustain-card--energy {
+  background: var(--brand-green);
+  border-color: transparent;
+  color: #fff;
+}
+
+.sustain-number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.sustain-card--energy h3 {
+  font-size: 1.4rem;
+  color: #fff;
+  margin: 12px 0 6px 0;
+}
+
+.sustain-card--energy p {
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+}
+
 /* ---------- Markets: copy beside the map ---------- */
 
 .markets-layout {
@@ -1140,6 +1308,7 @@ img {
   .hero-grid,
   .product-feature,
   .name-split,
+  .sustain-split,
   .markets-layout,
   .contact-split {
     grid-template-columns: 1fr;
@@ -1248,22 +1417,23 @@ img {
     gap: 0;
   }
 
-  .nav-links a {
+  .nav-links > li > a {
     font-size: 0.84rem;
     padding: 7px 10px;
   }
 
-  .nav-links li:not(:last-child) a::before {
+  .nav-links > li:not(:last-child) > a::before {
     display: none;
   }
 
-  .nav-links li:last-child {
+  .lang {
     margin-left: 6px;
   }
 
-  .nav-links li:last-child a {
-    padding: 5px 12px;
+  .lang-menu summary {
+    padding: 5px 11px 5px 12px;
     font-size: 0.76rem;
+    gap: 7px;
   }
 
   .footer-inner {

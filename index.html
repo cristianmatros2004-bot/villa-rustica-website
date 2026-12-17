@@ -6,6 +6,10 @@
 
   <title>Villa Rustica: From Roots to Fruits</title>
   <meta name="description" content="Family-grown Stanley plums and Moldova grapes, exported across Europe since 2013." />
+  <link rel="alternate" hreflang="en" href="https://villarustica.md/" />
+  <link rel="alternate" hreflang="ro" href="https://villarustica.md/index-ro.html" />
+  <link rel="alternate" hreflang="de" href="https://villarustica.md/index-de.html" />
+  <link rel="alternate" hreflang="x-default" href="https://villarustica.md/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Villa Rustica: From Roots to Fruits" />
   <meta property="og:description" content="Family-grown Stanley plums and Moldova grapes, exported across Europe since 2013." />
@@ -19,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1" />
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=53" />
+  <link rel="stylesheet" href="styles.css?v=62" />
 </head>
 <body>
 
@@ -40,7 +44,16 @@
         <li><a href="#products">Products</a></li>
         <li><a href="#markets">Markets</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="index-ro.html">RO</a></li>
+        <li class="lang">
+        <details class="lang-menu">
+          <summary aria-label="Language">EN</summary>
+          <ul class="lang-list">
+          <li><a href="index.html" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a href="index-ro.html" hreflang="ro" lang="ro">Română</a></li>
+          <li><a href="index-de.html" hreflang="de" lang="de">Deutsch</a></li>
+          </ul>
+        </details>
+      </li>
       </ul>
     </nav>
   </header>
@@ -420,6 +433,35 @@
   </section>
 
   <!-- ============================================
+       SUSTAINABILITY
+       ============================================ -->
+  <section class="section section-light chapter" id="sustainability">
+    <div class="container">
+      <div class="sustain-split">
+        <div class="sustain-copy">
+          <span class="eyebrow">Sustainability</span>
+          <h2>Nothing goes to waste</h2>
+          <p>At Villa Rustica, we aim to reduce fruit waste and use our harvest responsibly. Fruits that don't meet the requirements for fresh-market sales but are still suitable for processing are supplied to partner companies, where plums are transformed into dried plums and grapes are used for wine production. By giving these fruits a second purpose instead of allowing them to go to waste, we make better use of our resources and support a more sustainable approach to fruit production.</p>
+        </div>
+        <div class="sustain-cards">
+          <div class="sustain-card">
+            <span class="sustain-label">A second purpose</span>
+            <ul class="sustain-flow">
+              <li><span>Plums</span><span class="sustain-arrow">&rarr;</span><span>Dried plums</span></li>
+              <li><span>Grapes</span><span class="sustain-arrow">&rarr;</span><span>Wine</span></li>
+            </ul>
+          </div>
+          <div class="sustain-card sustain-card--energy">
+            <span class="sustain-number">1.3 MW</span>
+            <h3>Green energy</h3>
+            <p>We produce green energy with our own 1.3 MW solar park, helping supply Moldova with more clean, locally produced energy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
        CONTACT
        ============================================ -->
   <section class="section section-dark chapter" id="contact">
@@ -464,6 +506,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

@@ -454,3 +454,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+// ============================================
+// Language menu (EN / RO / DE)
+// The menu itself is a plain <details> element; this just
+// closes it when you click elsewhere or press Escape.
+// ============================================
+
+document.addEventListener("DOMContentLoaded", function () {
+  const menu = document.querySelector(".lang-menu");
+  if (!menu) return;
+
+  document.addEventListener("click", function (event) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+});
