@@ -223,7 +223,7 @@ img {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.nav-links > li:not(:last-child) > a::before {
+.nav-links > li > a::before {
   content: counter(navitem, decimal-leading-zero);
   font-size: 0.62rem;
   font-weight: 700;
@@ -245,9 +245,15 @@ img {
    A native <details> element: click the chip to open the list,
    pick EN / RO / DE. script.js closes it on an outside click. */
 
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .lang {
   position: relative;
-  margin-left: 10px;
 }
 
 .lang-menu summary {
@@ -486,6 +492,9 @@ img {
 /* #products, #markets and #contact all use the same top padding
    so the nav links land the same distance from the header. */
 .section.tight,
+#milestones,
+#name,
+#sustainability,
 #contact {
   padding-top: 56px;
 }
@@ -1304,6 +1313,59 @@ img {
 
 /* ---------- Responsive ---------- */
 
+/* ---------- Compact navigation (tablets and phones) ----------
+   Six links no longer fit beside the logo, so the logo sits on top
+   and the links form one row that scrolls sideways, with the
+   language button fixed at its end. script.js keeps the active link
+   in view. */
+@media (max-width: 1180px) {
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 10px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    max-width: 760px;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .nav-links {
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+    padding: 0 14px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links > li {
+    flex: none;
+  }
+
+  .nav-links > li > a {
+    font-size: 0.84rem;
+    padding: 7px 11px;
+    white-space: nowrap;
+  }
+
+  .lang-menu summary {
+    padding: 5px 11px 5px 12px;
+    font-size: 0.76rem;
+    gap: 7px;
+  }
+}
+
 @media (max-width: 900px) {
   .hero-grid,
   .product-feature,
@@ -1403,37 +1465,12 @@ img {
 }
 
 @media (max-width: 800px) {
-  .nav {
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 10px;
-  }
-
   .logo img {
     height: 70px;
   }
 
-  .nav-links {
-    gap: 0;
-  }
-
-  .nav-links > li > a {
-    font-size: 0.84rem;
-    padding: 7px 10px;
-  }
-
-  .nav-links > li:not(:last-child) > a::before {
+  .nav-links > li > a::before {
     display: none;
-  }
-
-  .lang {
-    margin-left: 6px;
-  }
-
-  .lang-menu summary {
-    padding: 5px 11px 5px 12px;
-    font-size: 0.76rem;
-    gap: 7px;
   }
 
   .footer-inner {
@@ -1460,6 +1497,9 @@ img {
   }
 
   .section.tight,
+  #milestones,
+  #name,
+  #sustainability,
   #contact {
     padding-top: 48px;
   }

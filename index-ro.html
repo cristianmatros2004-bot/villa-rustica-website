@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1" />
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=63" />
+  <link rel="stylesheet" href="styles.css?v=65" />
 </head>
 <body>
 
@@ -39,12 +39,16 @@
       <a href="#top" class="logo">
         <img src="assets/logo-white.png?v=3" alt="Villa Rustica" />
       </a>
+      <div class="nav-menu">
       <ul class="nav-links">
-        <li><a href="#top" class="active">Acasă</a></li>
         <li><a href="#products">Produse</a></li>
+        <li><a href="#milestones">Repere</a></li>
         <li><a href="#markets">Piețe</a></li>
+        <li><a href="#name">Numele</a></li>
+        <li><a href="#sustainability">Sustenabilitate</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li class="lang">
+      </ul>
+      <div class="lang">
         <details class="lang-menu">
           <summary aria-label="Limbă">RO</summary>
           <ul class="lang-list">
@@ -53,8 +57,8 @@
           <li><a href="index-de.html" hreflang="de" lang="de">Deutsch</a></li>
           </ul>
         </details>
-      </li>
-      </ul>
+      </div>
+    </div>
     </nav>
   </header>
 
@@ -177,7 +181,7 @@
        line and fade-in effect come from
        script.js, keyed off the #timeline id.
        ============================================ -->
-  <section class="section section-dark chapter">
+  <section class="section section-dark chapter" id="milestones">
     <div class="container">
       <span class="eyebrow">Repere</span>
       <h2>Din Câmp la Piețele Europene</h2>
@@ -417,7 +421,7 @@
     </div>
   </section>
 
-  <section class="section section-alt chapter">
+  <section class="section section-alt chapter" id="name">
     <div class="container">
       <div class="name-split">
         <div class="name-copy">
@@ -506,6 +510,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

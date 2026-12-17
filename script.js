@@ -357,13 +357,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!targets.length) return;
 
+  // On narrow screens the nav links scroll sideways, so when the
+  // active link changes, slide the row to keep it visible.
+  let lastActive = null;
+  function keepInView(link) {
+    const list = link.closest(".nav-links");
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const l = list.getBoundingClientRect();
+    const a = link.getBoundingClientRect();
+    list.scrollTo({
+      left: list.scrollLeft + (a.left - l.left) - (l.width - a.width) / 2,
+      behavior: "smooth",
+    });
+  }
+
   function updateActiveLink() {
     const scrollPos = window.scrollY + 150; // a bit below the sticky nav
 
-    // The active link is the last one whose section we've
-    // scrolled past — so "Home" stays active through the
-    // story/timeline in between, until "Products" starts.
-    let current = targets[0];
+    // The active link is the last one whose section we've scrolled
+    // past. At the very top of the page (the hero) none is active.
+    let current = null;
     targets.forEach(function (t) {
       if (t.section.offsetTop <= scrollPos) current = t;
     });
@@ -371,6 +384,11 @@ document.addEventListener("DOMContentLoaded", function () {
     targets.forEach(function (t) {
       t.link.classList.toggle("active", t === current);
     });
+
+    if (current !== lastActive) {
+      lastActive = current;
+      if (current) keepInView(current.link);
+    }
   }
 
   window.addEventListener("scroll", updateActiveLink);
