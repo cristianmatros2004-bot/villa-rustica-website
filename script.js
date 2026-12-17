@@ -357,20 +357,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!targets.length) return;
 
-  // On narrow screens the nav links scroll sideways, so when the
-  // active link changes, slide the row to keep it visible.
-  let lastActive = null;
-  function keepInView(link) {
-    const list = link.closest(".nav-links");
-    if (!list || list.scrollWidth <= list.clientWidth) return;
-    const l = list.getBoundingClientRect();
-    const a = link.getBoundingClientRect();
-    list.scrollTo({
-      left: list.scrollLeft + (a.left - l.left) - (l.width - a.width) / 2,
-      behavior: "smooth",
-    });
-  }
-
   function updateActiveLink() {
     const scrollPos = window.scrollY + 150; // a bit below the sticky nav
 
@@ -384,11 +370,6 @@ document.addEventListener("DOMContentLoaded", function () {
     targets.forEach(function (t) {
       t.link.classList.toggle("active", t === current);
     });
-
-    if (current !== lastActive) {
-      lastActive = current;
-      if (current) keepInView(current.link);
-    }
   }
 
   window.addEventListener("scroll", updateActiveLink);
@@ -492,5 +473,54 @@ document.addEventListener("DOMContentLoaded", function () {
       menu.open = false;
       menu.querySelector("summary").focus();
     }
+  });
+});
+
+
+// ============================================
+// Mobile menu button (shown on tablets and phones)
+// Opens/closes the dropdown list of sections.
+// ============================================
+
+document.addEventListener("DOMContentLoaded", function () {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".nav-toggle");
+  const langMenu = document.querySelector(".lang-menu");
+  if (!header || !toggle) return;
+
+  function setOpen(open) {
+    header.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && langMenu) langMenu.open = false;
+  }
+
+  toggle.addEventListener("click", function () {
+    setOpen(!header.classList.contains("menu-open"));
+  });
+
+  // picking a section closes the menu
+  header.querySelectorAll(".nav-links a").forEach(function (a) {
+    a.addEventListener("click", function () { setOpen(false); });
+  });
+
+  // opening the language list closes the menu
+  if (langMenu) {
+    langMenu.addEventListener("toggle", function () {
+      if (langMenu.open) setOpen(false);
+    });
+  }
+
+  // click elsewhere / Escape / growing to desktop width
+  document.addEventListener("click", function (event) {
+    if (header.classList.contains("menu-open") && !header.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 1180) setOpen(false);
   });
 });
